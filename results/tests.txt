@@ -1,0 +1,22 @@
+test_3d_round_trips_octants_and_axes (test_coordinates.CoordinateTests.test_3d_round_trips_octants_and_axes) ... ok
+test_all_models_are_immutable (test_coordinates.CoordinateTests.test_all_models_are_immutable) ... ok
+test_arc_chord_relation_and_symmetry (test_coordinates.CoordinateTests.test_arc_chord_relation_and_symmetry) ... ok
+test_arc_requires_same_radius (test_coordinates.CoordinateTests.test_arc_requires_same_radius) ... ok
+test_chord_matches_independent_math_dist_with_different_radii (test_coordinates.CoordinateTests.test_chord_matches_independent_math_dist_with_different_radii) ... ok
+test_identical_and_zero_points (test_coordinates.CoordinateTests.test_identical_and_zero_points) ... ok
+test_invalid_radii_and_angles (test_coordinates.CoordinateTests.test_invalid_radii_and_angles) ... ok
+test_known_cartesian_distances (test_coordinates.CoordinateTests.test_known_cartesian_distances) ... ok
+test_known_chord_and_arc (test_coordinates.CoordinateTests.test_known_chord_and_arc) ... ok
+test_non_numeric_and_non_finite_coordinates (test_coordinates.CoordinateTests.test_non_numeric_and_non_finite_coordinates) ... ok
+test_origin_has_canonical_angles (test_coordinates.CoordinateTests.test_origin_has_canonical_angles) ... ok
+test_polar_matches_independent_math_dist (test_coordinates.CoordinateTests.test_polar_matches_independent_math_dist) ... ok
+test_poles_have_canonical_azimuth (test_coordinates.CoordinateTests.test_poles_have_canonical_azimuth) ... ok
+test_random_2d_round_trips (test_coordinates.CoordinateTests.test_random_2d_round_trips) ... ok
+test_random_3d_round_trips (test_coordinates.CoordinateTests.test_random_3d_round_trips) ... ok
+test_round_trip_all_quadrants_and_axes (test_coordinates.CoordinateTests.test_round_trip_all_quadrants_and_axes) ... ok
+test_small_separation_does_not_collapse_to_zero (test_coordinates.CoordinateTests.test_small_separation_does_not_collapse_to_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.027s
+
+OK

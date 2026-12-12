@@ -1,0 +1,14 @@
+Preparing 100,000 pairs for each dimension (seed=2026)...
+Warm-up: one full untimed pass per method.
+
+Python 3.12.10 | pairs=100,000 | repeats=7
+Method                    Median (ms)  Per pair (us)
+2D Polar                       38.006          0.380
+2D Cartesian                   16.171          0.162
+3D Spherical chord            114.751          1.148
+3D Spherical arc               98.180          0.982
+3D Cartesian                   19.220          0.192
+
+Max 2D distance disagreement: 6.821e-13
+Max 3D chord disagreement:   9.095e-13
+Raw measurements: results\benchmark.json
