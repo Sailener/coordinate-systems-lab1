@@ -1,7 +1,7 @@
 | Метод | Медіана, мс | Час на пару, мкс |
 | --- | ---: | ---: |
-| 2D Polar | 38.006 | 0.380 |
-| 2D Cartesian | 16.171 | 0.162 |
-| 3D Spherical chord | 114.751 | 1.148 |
-| 3D Spherical arc | 98.180 | 0.982 |
-| 3D Cartesian | 19.220 | 0.192 |
+| 2D Polar | 39.160 | 0.392 |
+| 2D Cartesian | 15.076 | 0.151 |
+| 3D Spherical chord | 112.715 | 1.127 |
+| 3D Spherical arc | 99.608 | 0.996 |
+| 3D Cartesian | 18.779 | 0.188 |

@@ -1,5 +1,3 @@
-"""Відтворювані заміри: підготовка даних поза вимірюваним циклом."""
-
 import gc
 import json
 import math
@@ -37,7 +35,6 @@ def _generate_pairs(count, seed):
     spherical = []
     for _ in range(count):
         radius = rng.uniform(1, 1000)
-        # acos(U[-1, 1]) дає рівномірні напрямки на сфері.
         first = SphericalPoint(radius, rng.uniform(-math.pi, math.pi),
                                math.acos(rng.uniform(-1, 1)))
         second = SphericalPoint(radius, rng.uniform(-math.pi, math.pi),
@@ -49,7 +46,6 @@ def _generate_pairs(count, seed):
 
 
 def _check_data(polar, cartesian2, spherical, cartesian3):
-    """Повна перевірка набору до початку вимірювань."""
     error2 = error3 = 0.0
     for (a, b), (x, y) in zip(polar, cartesian2):
         direct, converted = distance_polar(a, b), distance_cartesian_2d(x, y)

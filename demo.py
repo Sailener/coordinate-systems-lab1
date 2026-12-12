@@ -1,5 +1,3 @@
-"""Виконувані приклади для протоколу лабораторної роботи."""
-
 from dataclasses import FrozenInstanceError
 import math
 

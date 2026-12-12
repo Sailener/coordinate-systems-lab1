@@ -1,5 +1,3 @@
-"""Імутабельні моделі точок і відстані. Усі кути задані в радіанах."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -27,7 +25,6 @@ def _radius(value: Real) -> float:
 
 
 def _angle(value: Real, name: str) -> float:
-    """Канонічний азимут у межах [-pi, pi)."""
     value = math.remainder(_finite(value, name), math.tau)
     return -math.pi if value == math.pi else value
 
@@ -96,7 +93,7 @@ class SphericalPoint:
         if radius == 0:
             azimuth, polar = 0.0, 0.0
         elif polar in (0.0, math.pi):
-            azimuth = 0.0  # На осі Z азимут не визначений.
+            azimuth = 0.0
         object.__setattr__(self, "radius", radius)
         object.__setattr__(self, "azimuth", azimuth)
         object.__setattr__(self, "polarAngle", polar)
@@ -116,8 +113,6 @@ def distance_cartesian_2d(a: CartesianPoint2D, b: CartesianPoint2D) -> float:
 
 
 def distance_polar(a: PolarPoint, b: PolarPoint) -> float:
-    # Теорема косинусів: 1 - cos(delta) = 2 sin²(delta/2).
-    # hypot обчислює sqrt((r1-r2)² + 4r1r2 sin²(delta/2)).
     angular = (2 * math.sqrt(a.radius) * math.sqrt(b.radius)
                * math.sin((b.angle - a.angle) / 2))
     return math.hypot(b.radius - a.radius, angular)
@@ -128,7 +123,6 @@ def distance_cartesian_3d(a: CartesianPoint3D, b: CartesianPoint3D) -> float:
 
 
 def _half_central_angle(a: SphericalPoint, b: SphericalPoint) -> float:
-    """sin(gamma/2): гаверсинус для полярного кута від осі Z."""
     meridian = math.sin((b.polarAngle - a.polarAngle) / 2)
     parallel = (math.sqrt(max(0.0, math.sin(a.polarAngle)))
                 * math.sqrt(max(0.0, math.sin(b.polarAngle)))
@@ -137,7 +131,6 @@ def _half_central_angle(a: SphericalPoint, b: SphericalPoint) -> float:
 
 
 def distance_spherical_chord(a: SphericalPoint, b: SphericalPoint) -> float:
-    # Еквівалент sqrt(r1²+r2²-2r1r2 cos(gamma)); радіуси можуть різнитися.
     angular = (2 * math.sqrt(a.radius) * math.sqrt(b.radius)
                * _half_central_angle(a, b))
     return math.hypot(b.radius - a.radius, angular)
@@ -147,5 +140,4 @@ def distance_spherical_arc(a: SphericalPoint, b: SphericalPoint) -> float:
     if a.radius != b.radius:
         raise ValueError("arc distance requires exactly equal radii")
     half = _half_central_angle(a, b)
-    # 2 asin(sin(gamma/2)) = gamma для найкоротшої дуги, 0 <= gamma <= pi.
     return a.radius * (2 * math.asin(half))

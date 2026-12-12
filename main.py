@@ -1,5 +1,3 @@
-"""Запуск: python main.py [all|demo|benchmark]."""
-
 import argparse
 
 from benchmark import run_benchmark

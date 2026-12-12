@@ -17,6 +17,6 @@ test_round_trip_all_quadrants_and_axes (test_coordinates.CoordinateTests.test_ro
 test_small_separation_does_not_collapse_to_zero (test_coordinates.CoordinateTests.test_small_separation_does_not_collapse_to_zero) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.027s
+Ran 17 tests in 0.022s
 
 OK
